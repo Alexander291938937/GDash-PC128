@@ -13,3 +13,21 @@ Il motore è in game.asm, classic.asm, zoom.asm e sound.asm. caves.py e build.py
 
 ## Limiti
 Test con Theodore PC128 e MO6. Fisica e colori sono approssimati, alcune raccolte ed elementi speciali non sono supportati. Nessun test su hardware fisico e DCMOTO non confermato.
+
+## Anteprime
+
+Schermata del titolo acquisita nell'emulatore Theodore.
+
+![Schermata del titolo](Anteprime/splash.png)
+
+Vista classica della grotta A.
+
+![Grotta A](Anteprime/caveA.png)
+
+Grotta B con la palette viola.
+
+![Grotta B](Anteprime/caveB.png)
+
+Vista panoramica della grotta.
+
+![Vista panoramica](Anteprime/overview.png)

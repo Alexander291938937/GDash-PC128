@@ -31,3 +31,9 @@ Grotta B con la palette viola.
 Vista panoramica della grotta.
 
 ![Vista panoramica](Anteprime/overview.png)
+
+## Hurrican PC128
+
+È disponibile la campagna 6809E a cinque mondi per Olivetti Prodest PC128 / Thomson MO6, con cassetta, sorgenti e anteprime.
+
+[Apri la pagina Hurrican PC128](Hurrican-PC128/README.md)

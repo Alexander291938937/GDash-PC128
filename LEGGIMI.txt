@@ -1,0 +1,89 @@
+GDASH   /   OLIVETTI PRODEST PC 128   /   THOMSON MO6
+Edizione 6809E per cassetta. Porting parziale del gioco in gdash-master.zip.
+
+PARTENZA
+Il file GDash_PC128.k7 corrisponde a K7/Boulder_Dash_1_D1.k7.
+In DCMOTO seleziona PC128 Olivetti e riavvia a freddo. Monta la cassetta,
+riavvolgi al blocco 0. Al menu Olivetti scegli 2 (SIMIV BASIC MICROSOFT
+1.0). Digita LOADM"",,R e premi Invio. Il record di esecuzione punta a
+&H4000. Con Theodore scegli PC128 oppure MO6 e attiva Autorun.
+Per cambiare cassetta, riavvia la macchina emulata e ripeti il caricamento.
+
+COMANDI
+Spazio sul titolo passa alla selezione della grotta.
+Sinistra e destra scelgono la grotta. Il cambio azzera punteggio e vite.
+Z nella selezione o in pausa alterna vista classica e panoramica.
+Spazio avvia o riprende. Frecce per muovere Rockford e spingere i massi.
+Spazio tenuto con una freccia scava o raccoglie senza avanzare.
+P pausa. R riavvia la grotta in corso. Joystick 1 previsto in partita.
+La scritta in basso scompare al via. I numeri in alto indicano da sinistra
+quota, valore del diamante, diamanti raccolti, tempo e punteggio.
+Quando hai abbastanza diamanti cerca la porta aperta. Superata la grotta,
+premi Spazio per la seguente. Il punteggio e le vite passano con te.
+La vista panoramica mostra anche numero di grotta, vite e difficolta.
+
+RACCOLTE
+K7 contiene le prime tre raccolte Boulder Dash e le varianti Atari di
+1 e 2. Ogni D1..D5 corrisponde a una difficolta. Sono 20 grotte per
+cassetta, intermezzi inclusi. Completa la raccolta e carica la difficolta
+successiva separatamente. Le varianti non sono tutte mappe distinte.
+K7/Extra contiene le conversioni aggiuntive, raggruppate per identificatore.
+Cerca un titolo in catalogo.csv (separatore punto e virgola, UTF-8).
+Per ogni file sorgente trovi percorso K7, difficolta e grotte omesse.
+_P1, _P2 ecc. indicano volumi separati da massimo 20 grotte. Ogni cassetta
+e autonoma. La numerazione interna salta le grotte incompatibili.
+Il catalogo riporta 1.209 raccolte con almeno una conversione su 1.239.
+293 hanno omissioni esplicite. 30 non hanno prodotto alcuna cassetta.
+Le 2.268 cassette contengono 40.844 varianti, incluse ripetizioni.
+
+WINDOWS
+build.bat rigenera motore, cassette e catalogo con Python 3 e asm6809
+2.17 x64 incluso. Il sorgente GDash allegato resta in gdash-master.zip.
+Non modificarne il nome. Per ricostruire solo i dati grafici opzionali
+servono Python con Pillow e il comando python assets.py prima della build.
+I dati grafici compilati sono inclusi. python check.py controlla struttura,
+checksum, indirizzi, dati e ricodifica dei record. Richiede Tkinter.
+editor.bat apre l'editor Windows per queste K7. Scegli Apri K7, modifica
+le tessere col mouse, quindi Salva con nome in una cartella separata.
+I colori dell'editor sono indicativi. Max 16 tipi per mappa di 40x22.
+Salva fuori da K7 per evitare che la prossima build sovrascriva le modifiche.
+
+COPERTURA E LIMITI
+Il motore nativo supporta cadute e rotolamento, raccolta, porte, lucciole,
+farfalle, esplosioni, amebe, muri magici e in espansione, melma, vite,
+bonus tempo, intermezzi, buzzer ed effetti animati. Vista classica 320x200
+a quattro colori con sprite 16x16, finestra 20x11, scorrimento a scatti.
+Il pannello usa cifre bianche. La panoramica 8x8 usa attributi MO.
+Le palette, le velocita, la fisica, i tempi di crescita, lo slime e i
+comportamenti speciali sono approssimati. Limiti di 255 secondi e 255
+diamanti richiesti. Le uscite invisibili vengono mostrate allo sblocco.
+Alcuni effetti e regole custom non vengono interpretati anche in grotte
+convertite. Non si garantisce che tutte le grotte siano risolvibili.
+Mancano musica originale, replay, classifiche persistenti, salvataggi,
+shader, parti degli oggetti speciali e l'editor completo di GDash.
+L'editor allegato e una utility Windows separata.
+
+TEST
+Tutte le K7 verificate a livello di file. Theodore PC128 ha caricato le
+25 cassette principali e le 500 configurazioni di mappa e parametri sono
+state confrontate con l'output del convertitore. Completamento della grotta
+A di Boulder Dash 1 D1 e passaggio a B con input da tastiera in Theodore
+PC128 e MO6. Test di pausa e cambio vista in PC128. Nessuna verifica
+fisica del joystick o dell'hardware, ne avvio confermato in DCMOTO.
+Le immagini in Anteprime sono catture da Theodore.
+
+CREDITI
+GDash, Czirkos Zoltan e contributori, vedi COPYING e archivio allegato.
+Il convertitore riprende la logica di caverendered.cpp, caverandom.cpp,
+c64import.cpp, brcimport.cpp e degli oggetti BDCFF. Font e tessere C64
+da include/c64_font.png e include/c64_gfx.png. Titolo dal riferimento
+fornito in chat. Autori delle singole raccolte nei dati originali.
+Assemblatore di Ciaran Anscomb https://www.6809.org.uk/asm6809/
+Licenza e manuale nella sottocartella dell'assemblatore.
+
+AGGIORNAMENTO AUDIO
+sound.asm pilota il buzzer a 1 bit tramite PB0 di $A7C1.
+Breve tema originale sul titolo, interrompibile con Spazio. In partita
+effetti per scavo, atterraggio, diamante, porta, esplosione, perdita di
+una vita e superamento della grotta. Nessuna musica continua in gioco.
+Il file GDash_PC128.k7 nella cartella principale contiene anche l'audio.
